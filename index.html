@@ -1,0 +1,94 @@
+<!-- ============================================================
+     EDA FAYOUM — ADMINISTRATIVE CLOSURE (UNIFIED) · PWA WRAPPER
+     Host this folder on GitHub Pages. It frames the Apps Script web app
+     (which allows framing) behind the branded entrance screen, with a
+     proper favicon, manifest, and service worker for testing the
+     mobile PWA install experience. See DEPLOY.md in this folder.
+     © 2026 Egyptian Drug Authority | Fayoum Branch
+     — Mostafa S. Abd El-Maksoud — All rights reserved.
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Mostafa S. Abd El-Maksoud">
+<meta name="copyright" content="© 2026 Egyptian Drug Authority | Fayoum Branch — Mostafa S. Abd El-Maksoud — All rights reserved.">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="icon" type="image/png" href="https://www.edaegypt.gov.eg/media/1001/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="https://i.ibb.co/YBVxcmS4/images-1.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EDA Fayoum">
+<title>الغلق الإداري الموحد - EDA الفيوم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0F1E3D}
+  iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
+  /* Entrance screen (shown while the app iframe loads; min 2s; not tap-dismissable) */
+  #entrance{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0F1E3D 0%,#1B2A4A 45%,#2A6DAE 100%);overflow:hidden;transition:opacity .6s ease;cursor:default;font-family:'Cairo',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+  #entrance *{-webkit-tap-highlight-color:transparent}
+  #entrance.hide{opacity:0;pointer-events:none}
+  .ent-watermark{position:absolute;width:min(88vw,520px);opacity:.08;top:50%;left:50%;transform:translate(-50%,-50%);animation:entZoom 2.4s ease-out both;pointer-events:none}
+  .ent-inner{position:relative;text-align:center;padding:0 20px}
+  .ent-emblem{width:min(300px,80vw);height:auto;animation:entIn .9s cubic-bezier(.22,1,.36,1) both;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+  .ent-title{color:#fff;font-size:32px;font-weight:900;margin-top:18px;animation:entUp .8s .35s ease both}
+  .ent-sub{color:#E8C778;font-size:12px;font-weight:700;letter-spacing:3px;margin-top:6px;animation:entUp .8s .55s ease both}
+  .ent-powered{position:absolute;bottom:34px;text-align:center;animation:entUp .8s 1s ease both}
+  .ent-powered .p1{color:rgba(255,255,255,.55);font-size:9.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+  .ent-powered .p2{font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:700;letter-spacing:.6px;margin-top:5px;background:linear-gradient(110deg,#B88A44,#E8C778 35%,#FFF6D8 50%,#D4AF37 65%,#B88A44);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:entShine 3.2s linear infinite}
+  @keyframes entShine{to{background-position:200% center}}
+  @keyframes entIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+  @keyframes entUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes entZoom{from{transform:translate(-50%,-50%) scale(1.15)}to{transform:translate(-50%,-50%) scale(1)}}
+  @media(max-width:560px){.ent-title{font-size:26px}}
+</style>
+</head>
+<body>
+<div id="entrance">
+  <img class="ent-watermark" src="https://www.edaegypt.gov.eg/media/1001/logo.png" alt="">
+  <div class="ent-inner">
+    <img class="ent-emblem" src="https://www.edaegypt.gov.eg/media/1001/logo.png" alt="EDA">
+    <div class="ent-title">الغلق الإداري الموحد</div>
+    <div class="ent-sub">EDA FAYOUM BRANCH</div>
+  </div>
+  <div class="ent-powered"><div class="p1">Powered By</div><div class="p2">Mostafa S. Abd El-Maksoud</div></div>
+</div>
+<iframe src="https://script.google.com/macros/s/AKfycbwRzf_JZpZ4c28iywXr_8B3NHNRpRLqN8ohB-5Sx2bN0CCskbGKdsDDZ-x5KYq8zbLS/exec" allowfullscreen title="الغلق الإداري الموحد - EDA الفيوم"></iframe>
+<script>
+(function () {
+  var entStart = Date.now(), entReady = false;
+  var ent = document.getElementById('entrance');
+  var frame = document.querySelector('iframe');
+  function entHide() {
+    if (!ent || ent.classList.contains('hide')) return;
+    ent.classList.add('hide');
+    setTimeout(function () { ent.style.display = 'none'; }, 650);
+  }
+  function entMaybeHide() {
+    /* Minimum 2 seconds on screen, and only once the app inside is ready
+       (the app posts 'eda-app-ready' once its session is resolved). */
+    if (entReady && Date.now() - entStart >= 2000) entHide();
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data === 'eda-app-ready') { entReady = true; entMaybeHide(); }
+  });
+  if (frame) frame.addEventListener('load', function () { entReady = true; entMaybeHide(); });
+  if (ent) ent.addEventListener('click', function (e) { e.preventDefault(); });
+  setInterval(entMaybeHide, 200);
+  setTimeout(entHide, 8000); /* hard cap */
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
